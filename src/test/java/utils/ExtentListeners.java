@@ -2,6 +2,7 @@ package utils;
 
 import java.io.InputStream;
 import java.util.Arrays;
+import java.util.Date;
 
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -18,12 +19,12 @@ import BaseTest.IntialBaseTest;
 
 public class ExtentListeners extends IntialBaseTest implements ITestListener {
 
-//	static Date d = new Date();
-//	static String fileName = "Extent_" + d.toString().replace(":", "_").replace(" ", "_") + ".html";
+	static Date d = new Date();
+	static String fileName = "Extent_" + d.toString().replace(":", "_").replace(" ", "_") + ".html";
 
 	InputStream is;
 
-	private static ExtentReports extent = ExtentManager.createInstance("./reports/index.html");
+	private static ExtentReports extent = ExtentManager.createInstance("./reports/" + fileName);
 
 	public static ThreadLocal<ExtentTest> testReport = new ThreadLocal<ExtentTest>();
 
